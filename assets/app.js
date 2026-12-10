@@ -68,7 +68,7 @@ if(f){
   var u=new URLSearchParams(location.search).get('u');if(u&&$('#funi'))$('#funi').value=u;
   f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),l=[f.dataset.greet||'مرحبا Edugate، أريد التقديم للدراسة.'];
     $$('label',f).forEach(function(lab){var inp=lab.querySelector('input,select,textarea');if(!inp||!inp.name)return;var v=(d.get(inp.name)||'').trim();if(v)l.push(lab.firstChild.textContent.trim()+': '+v)});
-    var t=l.join('\n');window.open('https://wa.me/905525530872?text='+encodeURIComponent(t),'_blank','noopener')});
+    var t=l.join('\n');window.open('https://wa.me/905358693525?text='+encodeURIComponent(t),'_blank','noopener')});
 }
 })();
 
