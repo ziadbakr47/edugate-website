@@ -127,3 +127,6 @@ if(bt){
 
 // language switcher
 (function(){var l=document.querySelector('.langsw');if(!l)return;var b=l.querySelector('button');b.addEventListener('click',function(e){e.stopPropagation();var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)});document.addEventListener('click',function(){l.classList.remove('open');b.setAttribute('aria-expanded','false')})})();
+
+/* Edugate: register the cache worker (surge serves everything with max-age=0) */
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"}).catch(function(){})})}

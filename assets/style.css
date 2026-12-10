@@ -1,3 +1,4 @@
+picture{display:contents}
 :root{--navy:#112D4B;--navy-9:#0A1D33;--navy-7:#1B4470;--navy-5:#2F6196;--gold:#E5972C;--gold-l:#F5C676;--gold-d:#C97E14;--cream:#F6F5F0;--cream-2:#EDEBE3;--ink:#16263A;--mut:#5B6B7E;--line:#E2E0D8;--white:#fff;--r:18px;--r-s:12px;--sh:0 1px 2px rgba(17,45,75,.06),0 8px 24px -8px rgba(17,45,75,.14);--sh-l:0 2px 4px rgba(17,45,75,.06),0 24px 48px -16px rgba(17,45,75,.28)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -246,17 +247,17 @@ body{overflow-x:clip}
 .hsearch{width:100%}
 @media(max-width:640px){.vchip.c2{inset-inline-end:0;top:-14px}.hero-vis{max-width:100%}.hero-in{padding:44px 0 56px}}
 /* photography (CC0, Wikimedia Commons) */
-.hero-bg{background:radial-gradient(900px 500px at 12% 10%,rgba(229,151,44,.2),transparent 60%),linear-gradient(270deg,rgba(10,29,51,.96) 0%,rgba(17,45,75,.86) 42%,rgba(17,45,75,.58) 100%),url(img/skyline.jpg) center 35%/cover no-repeat,var(--navy)}
-.chero.turkey{background:linear-gradient(270deg,rgba(10,29,51,.95) 0%,rgba(17,45,75,.82) 50%,rgba(17,45,75,.5) 100%),url(img/skyline.jpg) center 40%/cover no-repeat,var(--navy)}
-.cta{background:linear-gradient(270deg,rgba(10,29,51,.93),rgba(17,45,75,.78) 60%,rgba(17,45,75,.6)),url(img/galata.jpg) center 70%/cover no-repeat,var(--navy)}
+.hero-bg{background:radial-gradient(900px 500px at 12% 10%,rgba(229,151,44,.2),transparent 60%),linear-gradient(270deg,rgba(10,29,51,.96) 0%,rgba(17,45,75,.86) 42%,rgba(17,45,75,.58) 100%),image-set(url(img/skyline.webp) type("image/webp"),url(img/skyline.jpg) type("image/jpeg")) center 35%/cover no-repeat,var(--navy)}
+.chero.turkey{background:linear-gradient(270deg,rgba(10,29,51,.95) 0%,rgba(17,45,75,.82) 50%,rgba(17,45,75,.5) 100%),image-set(url(img/skyline.webp) type("image/webp"),url(img/skyline.jpg) type("image/jpeg")) center 40%/cover no-repeat,var(--navy)}
+.cta{background:linear-gradient(270deg,rgba(10,29,51,.93),rgba(17,45,75,.78) 60%,rgba(17,45,75,.6)),image-set(url(img/galata.webp) type("image/webp"),url(img/galata.jpg) type("image/jpeg")) center 70%/cover no-repeat,var(--navy)}
 
 /* photo page headers */
 .phead.ph-blog,.phead.ph-about,.phead.ph-services,.phead.ph-faq,.phead.ph-contact{background-size:cover;background-position:center 35%}
-.phead.ph-blog{background-image:linear-gradient(160deg,rgba(10,28,47,.93),rgba(17,45,75,.85)),url(img/library-study.jpg)}
-.phead.ph-about{background-image:linear-gradient(160deg,rgba(10,28,47,.93),rgba(17,45,75,.85)),url(img/campus-bridge.jpg)}
-.phead.ph-services{background-image:linear-gradient(160deg,rgba(10,28,47,.93),rgba(17,45,75,.85)),url(img/campus-walk.jpg)}
-.phead.ph-faq{background-image:linear-gradient(160deg,rgba(10,28,47,.93),rgba(17,45,75,.85)),url(img/galata.jpg)}
-.phead.ph-contact{background-image:linear-gradient(160deg,rgba(10,28,47,.93),rgba(17,45,75,.85)),url(img/skyline.jpg)}
+.phead.ph-blog{background-image:linear-gradient(160deg,rgba(10,28,47,.93),rgba(17,45,75,.85)),image-set(url(img/library-study.webp) type("image/webp"),url(img/library-study.jpg) type("image/jpeg"))}
+.phead.ph-about{background-image:linear-gradient(160deg,rgba(10,28,47,.93),rgba(17,45,75,.85)),image-set(url(img/campus-bridge.webp) type("image/webp"),url(img/campus-bridge.jpg) type("image/jpeg"))}
+.phead.ph-services{background-image:linear-gradient(160deg,rgba(10,28,47,.93),rgba(17,45,75,.85)),image-set(url(img/campus-walk.webp) type("image/webp"),url(img/campus-walk.jpg) type("image/jpeg"))}
+.phead.ph-faq{background-image:linear-gradient(160deg,rgba(10,28,47,.93),rgba(17,45,75,.85)),image-set(url(img/galata.webp) type("image/webp"),url(img/galata.jpg) type("image/jpeg"))}
+.phead.ph-contact{background-image:linear-gradient(160deg,rgba(10,28,47,.93),rgba(17,45,75,.85)),image-set(url(img/skyline.webp) type("image/webp"),url(img/skyline.jpg) type("image/jpeg"))}
 
 /* compare */
 .cmp-sels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:26px}
