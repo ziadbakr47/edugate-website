@@ -1,0 +1,52 @@
+# Publishes the static preview site to Surge on every push to main.
+# One secret only: SURGE_TOKEN. The portal's deploy output lives in portal/
+# inside this repo (refreshed with tools-sync-portal.sh), so there is no second
+# repository checkout and no second token.
+name: Deploy preview
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege: this workflow never writes to the repository.
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-preview
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the pushed commit
+        run: |
+          set -euo pipefail
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${GITHUB_SHA}" || git fetch -q --depth 1 origin "${GITHUB_REF_NAME}"
+          git checkout -q FETCH_HEAD
+
+      - name: Build the static bundle (docs/ and build scripts stay out)
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          rsync -a \
+            --exclude='.git' --exclude='.github' --exclude='_site' \
+            --exclude='docs' --exclude='tests' \
+            --exclude='sync.sh' --exclude='tools-*.sh' \
+            ./ _site/
+          # hard guard: the contract PDF must never be published
+          test ! -e _site/docs
+          test ! -e _site/sync.sh
+
+      - name: Publish to Surge
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        run: |
+          set -euo pipefail
+          npm install -g surge --no-fund --no-audit >/dev/null
+          surge --project _site --domain edugate-preview-a4118116.surge.sh
