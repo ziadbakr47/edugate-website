@@ -1,7 +1,7 @@
 /* Edugate service worker — surge.sh cannot set Cache-Control, so this is how
    repeat visits and in-site navigation avoid re-fetching every asset.
    BUMP THE VERSION ON EVERY DEPLOY. */
-const V='edu-202612110006';
+const V='edu-202612110020';
 const ASSET=/\/(assets|portal|docs)\//;
 const EXT=/\.(css|js|mjs|png|jpe?g|webp|avif|woff2?|ttf|svg|ico|webmanifest)$/i;
 
