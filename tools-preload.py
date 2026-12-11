@@ -1,24 +1,22 @@
 #!/usr/bin/env python3
-"""Insert font preload links into every page, hashed to match fonts.css."""
-import glob, os, re
+"""Write font preload links into every page, hashed to match fonts.css. Idempotent."""
+import glob, re
 
 css = open('assets/fonts.css', encoding='utf-8').read()
 def stamp(name):
     m = re.search(r'fonts/%s\?v=([0-9a-f]+)' % re.escape(name), css)
-    return m.group(1) if m else ''
+    if not m:
+        raise SystemExit('no hash for ' + name + ' in assets/fonts.css')
+    return m.group(1)
 
-PRELOAD = [('IBMPlexSansArabic-400.woff2', 'body'), ('Cairo-800.woff2', 'display')]
-parts = []
-for fn, _ in PRELOAD:
-    v = stamp(fn)
-    if not v:
-        raise SystemExit('no hash for ' + fn + ' in assets/fonts.css')
-    parts.append((fn, v))
+PRELOAD = ['IBMPlexSansArabic-400.woff2', 'Cairo-800.woff2']
+def block(prefix):
+    return ''.join(
+        '<link rel="preload" href="%sfonts/%s?v=%s" as="font" type="font/woff2" crossorigin>'
+        % (prefix, fn, stamp(fn)) for fn in PRELOAD)
 
-MARK = 'data-preload-fonts'
-block = lambda prefix: ''.join(
-    '<link rel="preload" href="%sfonts/%s?v=%s" as="font" type="font/woff2" crossorigin>' % (prefix, fn, v)
-    for fn, v in parts)
+PAT = re.compile(r'<link rel="preload" href="[^"]*fonts/[^"]*"[^>]*>'
+                 r'(?:<link rel="preload" href="[^"]*fonts/[^"]*"[^>]*>)*')
 
 changed = 0
 for page in glob.glob('**/*.html', recursive=True):
@@ -29,13 +27,9 @@ for page in glob.glob('**/*.html', recursive=True):
     if not m:
         continue
     href = m.group(0)
-    prefix = href[:-len('assets/fonts.css')]
+    prefix = href[:-len('fonts.css')]          # "assets/" or "../assets/"
     new = block(prefix)
-    if MARK in s:
-        s2 = re.sub(r'<link rel="preload"[^>]*' + MARK + r'[^>]*>', '', s)
-        s2 = re.sub(r'(<link rel="preload"[^>]*fonts/[^>]*>)+', new, s2, count=1)
-    else:
-        s2 = s.replace(href, new + href, 1)
+    s2 = PAT.sub(new, s, count=1) if PAT.search(s) else s.replace(href, new + href, 1)
     if s2 != s:
         open(page, 'w', encoding='utf-8').write(s2)
         changed += 1
