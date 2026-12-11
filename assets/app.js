@@ -130,3 +130,54 @@ if(bt){
 
 /* Edugate: register the cache worker (surge serves everything with max-age=0) */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"}).catch(function(){})})}
+
+
+/* Edugate: form confirmation line + copy fallback for the WhatsApp submit (adds to the handler above) */
+(function(){
+  var T={ar:'تم تجهيز رسالتك على واتساب — أرسلها من هناك لإكمال الطلب.',
+         en:'Your message is ready in WhatsApp — send it there to complete the request.',
+         fa:'پیام شما در واتساپ آماده شد — برای تکمیل درخواست، آن را از همان‌جا ارسال کنید.',
+         ru:'Сообщение готово в WhatsApp — отправьте его там, чтобы завершить заявку.',
+         tk:'Hatyňyz WhatsApp-da taýyn — haýyşy tamamlamak üçin şol ýerden iberiň.',
+         uz:'Xabaringiz WhatsApp-da tayyor — arizani yakunlash uchun o‘sha yerdan yuboring.'};
+  var C={ar:'انسخ الرسالة',en:'Copy the message',fa:'کپی پیام',ru:'Скопировать сообщение',tk:'Haty göçüriň',uz:'Xabarni nusxalang'};
+  var L=(document.documentElement.lang||'ar').slice(0,2);
+  function text(f){
+    var d=new FormData(f),l=[f.dataset.greet||'مرحبا Edugate، أريد التقديم للدراسة.'];
+    f.querySelectorAll('label').forEach(function(lab){
+      var inp=lab.querySelector('input,select,textarea');
+      if(!inp||!inp.name)return;
+      var v=(d.get(inp.name)||'').toString().trim();
+      if(!v)return;
+      var nm=lab.firstChild&&lab.firstChild.textContent?lab.firstChild.textContent.trim():inp.name;
+      l.push(nm+': '+v);
+    });
+    return l.join('\n');
+  }
+  function copy(t,btn){
+    var done=function(){btn.textContent='✓';setTimeout(function(){btn.textContent=C[L]||C.en;},1400);};
+    var legacy=function(){var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,legacy);}else{legacy();}
+  }
+  document.querySelectorAll('form#applyform').forEach(function(f){
+    f.addEventListener('submit',function(ev){
+      if(f.checkValidity&&!f.checkValidity()){ev.preventDefault();ev.stopImmediatePropagation();if(f.reportValidity()){}}
+    },true);
+    f.addEventListener('submit',function(){
+      var t=text(f);
+      var url='https://wa.me/905358693525?text='+encodeURIComponent(t);
+      var box=f.querySelector('.wa-confirm');
+      if(!box){box=document.createElement('div');box.className='wa-confirm';
+        box.style.cssText='margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(17,45,75,.06);border:1px solid rgba(17,45,75,.18);font-size:15px;line-height:1.75';
+        f.appendChild(box);}
+      box.innerHTML='';
+      var p=document.createElement('p');p.style.margin='0 0 10px';p.textContent=T[L]||T.en;box.appendChild(p);
+      var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='WhatsApp';
+      a.style.cssText='font-weight:700;color:#112D4B;margin-inline-end:16px';box.appendChild(a);
+      var b=document.createElement('button');b.type='button';b.textContent=C[L]||C.en;
+      b.style.cssText='background:none;border:1px solid rgba(17,45,75,.3);border-radius:8px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;color:#112D4B';
+      b.onclick=function(){copy(t,b);};box.appendChild(b);
+      box.scrollIntoView({block:'nearest'});
+    });
+  });
+})();
