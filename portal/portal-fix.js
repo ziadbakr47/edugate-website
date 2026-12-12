@@ -15,18 +15,31 @@
     var changed=false;
     if(S.catalog){Object.keys(S.catalog).forEach(function(k){var a=S.catalog[k];if(!Array.isArray(a))return;var seen={},out=[];a.forEach(function(v){if(v&&typeof v==='object'){out.push(v);return;}var key=String(v).trim().toLowerCase();if(!key||seen[key]){changed=true;return;}seen[key]=1;out.push(v);});if(out.length!==a.length){S.catalog[k]=out;}});}
 
-    function keepCols(){var w=window.innerWidth;return w<=640?2:(w<=1024?4:99);}
+    var LOW=['passport','dob','phone','created','updated','nat','by'];
+    var LOWSET=(function(){var s={};try{LOW.forEach(function(k){var e=(typeof I18N!=='undefined')&&I18N[k];if(!e||typeof e!=='object')return;Object.keys(e).forEach(function(l){var v=e[l];if(typeof v==='string'&&v)s[v.trim()]=1;});});}catch(e){}return s;})();
 
-    function tagCols(){
-      var keep=keepCols();
-      Array.prototype.forEach.call(document.querySelectorAll('.tw table'),function(tb){
-        var ths=tb.querySelectorAll('thead th');
+    function fitTables(){
+      Array.prototype.forEach.call(document.querySelectorAll('.tw'),function(el){
+        var tb=el.querySelector('table');if(!tb)return;
+        var ths=Array.prototype.slice.call(tb.querySelectorAll('thead th'));
         if(!ths.length)return;
-        Array.prototype.forEach.call(tb.querySelectorAll('tr > *'),function(c){c.classList.remove('hm');});
-        Array.prototype.forEach.call(ths,function(th,i){
-          if(i+1<=keep)return;
-          Array.prototype.forEach.call(tb.querySelectorAll('tr > *:nth-child('+(i+1)+')'),function(c){c.classList.add('hm');});
-        });
+        function reset(){Array.prototype.forEach.call(tb.querySelectorAll('.hm'),function(c){c.classList.remove('hm');});}
+        function hide(i){Array.prototype.forEach.call(tb.querySelectorAll('tr > *:nth-child('+(i+1)+')'),function(c){c.classList.add('hm');});}
+        function over(){return el.scrollWidth-el.clientWidth>1;}
+        reset();
+        var cw=el.clientWidth;
+        var keep=cw<420?2:(cw<640?3:(cw<900?4:(cw<1100?6:99)));
+        for(var i=keep;i<ths.length;i++)hide(i);
+        var guard=0;
+        while(over()&&guard++<8){
+          var done=0,i2,j2;
+          for(i2=1;i2<ths.length;i2++){
+            if(ths[i2].classList.contains('hm'))continue;
+            if(LOWSET[ths[i2].textContent.trim()]){hide(i2);done=1;break;}
+          }
+          if(!done){for(j2=ths.length-1;j2>0;j2--){if(!ths[j2].classList.contains('hm')){hide(j2);done=1;break;}}}
+          if(!done)break;
+        }
       });
     }
 
@@ -53,7 +66,7 @@
       Array.prototype.forEach.call(document.querySelectorAll('.tw .empty b'),function(b){if(searching)b.textContent=m.nores;});
       Array.prototype.forEach.call(document.querySelectorAll('.clist .empty b'),function(b){b.textContent=m.nomsg;});
       Array.prototype.forEach.call(document.querySelectorAll('.cmain .empty b'),function(b){b.textContent=m.nosel;});
-      tagCols();
+      fitTables();
       fades();
     }
 
@@ -61,10 +74,11 @@
     if(typeof _r==='function'&&!_r._polish){window.render=function(){var x=_r.apply(this,arguments);try{patch();}catch(e){}return x;};window.render._polish=1;}
     document.addEventListener('scroll',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('tw')){try{fades();}catch(err){}}},true);
     var _rt=null;
-    window.addEventListener('resize',function(){clearTimeout(_rt);_rt=setTimeout(function(){try{tagCols();fades();}catch(e){}},150);});
+    window.addEventListener('resize',function(){clearTimeout(_rt);_rt=setTimeout(function(){try{fitTables();fades();}catch(e){}},150);});
     if(changed){DB.save();}
     patch();
     if(changed)render();
+    if(/[?&]measure=1/.test(location.href)){setTimeout(function(){try{var out=[];Array.prototype.forEach.call(document.querySelectorAll('.tw'),function(t){out.push(t.scrollWidth+':'+t.clientWidth+':'+t.className.replace(/tw ?/,''));});var d=document.createElement('div');d.id='measure';d.textContent='MEASURE '+out.join(' | ');document.body.appendChild(d);}catch(e){}},1500);}
     window._polishReady=1;
   }catch(e){window._polishErr=String(e);}
 })();
