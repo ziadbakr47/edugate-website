@@ -27,24 +27,25 @@ let S=DB.load();if(!S){S=seed();DB.save()}
 const genCode=k=>{S.seq=S.seq||{a:1001,s:100001,app:1001};return {a:'EG-A-',s:'EG-S-',app:'EG-APP-'}[k]+(S.seq[k]++)};
 S.users.filter(u=>u.role==='agent'&&u.status==='approved'&&!u.code).forEach(u=>u.code=genCode('a'));S.students.filter(s=>!s.code).forEach(s=>s.code=genCode('s'));S.apps.filter(a=>!a.code).forEach(a=>a.code=genCode('app'));S.contracts.forEach(c=>{if(c.status==='approved')c.status='issued';c.log=c.log||[{t:c.from||now(),act:'created',by:'Edugate'}]});DB.save();
 let ui=JSON.parse(localStorage.getItem('edugate_ui')||'{"lang":"ar","dark":false}');
+if(I18N_LANGS.indexOf(ui.lang)<0)ui.lang='ar';
 const saveUi=()=>localStorage.setItem('edugate_ui',JSON.stringify(ui));
-const NATS={Egypt:{ar:'مصر',en:'Egypt',tr:'Mısır',fr:'Égypte'},Iraq:{ar:'العراق',en:'Iraq',tr:'Irak',fr:'Irak'},Jordan:{ar:'الأردن',en:'Jordan',tr:'Ürdün',fr:'Jordanie'},Libya:{ar:'ليبيا',en:'Libya',tr:'Libya',fr:'Libye'},Algeria:{ar:'الجزائر',en:'Algeria',tr:'Cezayir',fr:'Algérie'},Sudan:{ar:'السودان',en:'Sudan',tr:'Sudan',fr:'Soudan'},Yemen:{ar:'اليمن',en:'Yemen',tr:'Yemen',fr:'Yémen'},Morocco:{ar:'المغرب',en:'Morocco',tr:'Fas',fr:'Maroc'},Syria:{ar:'سوريا',en:'Syria',tr:'Suriye',fr:'Syrie'},Tunisia:{ar:'تونس',en:'Tunisia',tr:'Tunus',fr:'Tunisie'},Turkey:{ar:'تركيا',en:'Turkey',tr:'Türkiye',fr:'Turquie'}};
+const NATS=NATS6;
 const natName=n=>(NATS[n]&&NATS[n][ui.lang])||n;
-const DEGS={Associate:{ar:'دبلوم',en:'Associate',tr:'Önlisans',fr:'Associate'},Bachelor:{ar:'بكالوريوس',en:'Bachelor',tr:'Lisans',fr:'Licence'},Master:{ar:'ماجستير',en:'Master',tr:'Yüksek Lisans',fr:'Master'},PhD:{ar:'دكتوراه',en:'PhD',tr:'Doktora',fr:'Doctorat'}};
+const DEGS=DEGS6;
 const degName=d=>(DEGS[d]&&DEGS[d][ui.lang])||d;
-const LANGS={English:{ar:'الإنجليزية',en:'English',tr:'İngilizce',fr:'Anglais'},Turkish:{ar:'التركية',en:'Turkish',tr:'Türkçe',fr:'Turc'},Russian:{ar:'الروسية',en:'Russian',tr:'Rusça',fr:'Russe'},Arabic:{ar:'العربية',en:'Arabic',tr:'Arapça',fr:'Arabe'}};
+const LANGS=LANGS6;
 const langName=l=>(LANGS[l]&&LANGS[l][ui.lang])||l;
-const CITIES={Cairo:{ar:'القاهرة',en:'Cairo',tr:'Kahire',fr:'Le Caire'},Istanbul:{ar:'إسطنبول',en:'Istanbul',tr:'İstanbul',fr:'Istanbul'},Ankara:{ar:'أنقرة',en:'Ankara',tr:'Ankara',fr:'Ankara'},Izmir:{ar:'إزمير',en:'Izmir',tr:'İzmir',fr:'Izmir'},Nicosia:{ar:'نيقوسيا',en:'Nicosia',tr:'Lefkoşa',fr:'Nicosie'}};
+const CITIES=CITIES6;
 const cityName=c=>(CITIES[c]&&CITIES[c][ui.lang])||c;
 let me=null;{const q=new URLSearchParams(location.search).get('demo');if(q&&S.users.some(u=>u.id===q))sessionStorage.setItem('eg_me',q);const id=sessionStorage.getItem('eg_me');if(id)me=S.users.find(u=>u.id===id)||null}
 let R={page:'home',id:null},modal=null,dt={},flt={};
 function sweepRem(){const today=new Date().toLocaleDateString('en-CA');(S.rem||[]).forEach(r=>{if(!r.done&&!r.noted&&r.date<=today){r.noted=1;const a=S.apps.find(x=>x.id===r.app);notify(r.by,'rem',{name:(a?(a.code||('#'+a.id)):'—')+(r.note?' · '+r.note:'')})}})}
-const t=k=>{const x=(TX[ui.lang]||{})[k];if(x!==undefined)return x;const y=TX.en[k];return y!==undefined?y:k};
+const t=k=>{const e=I18N[k];if(e&&typeof e==='object'){const v=e[ui.lang];if(v!==undefined&&v!=='')return v;if(e.ar!==undefined&&e.ar!=='')return e.ar;}return k};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const now=()=>{const d=new Date();return d.toISOString().slice(0,10)+' '+d.toTimeString().slice(0,5)};
 const nid=a=>a.reduce((m,x)=>Math.max(m,+x.id||0),0)+1;
-const li={ar:1,en:2,tr:3,fr:5};
-const stName=k=>{const s=STATUSES.find(x=>x[0]===k);return s?s[li[ui.lang]]:k};const stCls=k=>{const s=STATUSES.find(x=>x[0]===k);return s?s[4]:''};
+const li={ar:1,en:2,fa:3,ru:4,tk:5,uz:6};
+const stName=k=>{const s=STATUSES.find(x=>x[0]===k);return s?s[li[ui.lang]]:k};const stCls=k=>{const s=STATUSES.find(x=>x[0]===k);return s?s[7]:''};
 const isAdmin=()=>me&&me.role==='admin';
 const owner=()=>me.role==='staff'?S.users.find(u=>u.id===me.team):me;
 const can=p=>isAdmin()||me.role==='agent'||(me.perms||[]).includes(p);
@@ -114,7 +115,7 @@ function printApp(id){const a=S.apps.find(x=>x.id==id);if(!a)return;const p=prog
 function pill(txt,cls){return `<span class="pill ${cls||''}">${esc(txt)}</span>`}
 function bars(o){const m=Math.max(1,...Object.values(o));return Object.keys(o).length?Object.entries(o).map(([k,v])=>`<div class="barrow"><span>${esc(k)}</span><div><div class="bar" style="width:${v/m*100}%"></div></div><b>${v}</b></div>`).join(''):`<div class="empty">${ico('empty')}<b>${t('noData')}</b></div>`}
 const PAL=()=>[ui.dark?'#6aa3e0':'#112D4B','#E5972C','#1f8a4c','#3d7ab8','#cf3b2b','#8e6bbf','#7f93aa','#d4b483'];
-const grp=A=>{const o={};const G=GROUPS[ui.lang]||GROUPS.en;A.forEach(a=>{const k=G[GMAP[a.status]];o[k]=(o[k]||0)+1});return G.filter(k=>o[k]).reduce((r,k)=>(r[k]=o[k],r),{})};
+const grp=A=>{const o={};const G=GRP6[ui.lang]||GRP6.en;A.forEach(a=>{const k=G[GMAP[a.status]];o[k]=(o[k]||0)+1});return G.filter(k=>o[k]).reduce((r,k)=>(r[k]=o[k],r),{})};
 function donut(o){const e=Object.entries(o),tot=e.reduce((a,x)=>a+x[1],0);if(!tot)return `<div class="empty">${ico('empty')}<b>${t('noData')}</b></div>`;let acc=0;const Rr=52,C=2*Math.PI*Rr,P=PAL();const arcs=e.map(([k,v],i)=>{const f=v/tot*C,o2=-acc;acc+=f;return `<circle r="${Rr}" cx="70" cy="70" fill="none" stroke="${P[i%P.length]}" stroke-width="22" stroke-dasharray="${f} ${C-f}" stroke-dashoffset="${o2}" transform="rotate(-90 70 70)"/>`}).join('');return `<div class="donut"><svg width="140" height="140" viewBox="0 0 140 140">${arcs}<text x="70" y="76" text-anchor="middle" font-size="26" font-weight="800" fill="currentColor">${tot}</text></svg><div class="lg">${e.map(([k,v],i)=>`<div><i style="background:${P[i%P.length]}"></i>${esc(k)} <b>${v}</b></div>`).join('')}</div></div>`}
 function fileToData(file,cb){if(file.size>1.5*1024*1024){toast(t('fileTooBig'));return}const r=new FileReader();r.onload=()=>cb({name:file.name,size:file.size,data:r.result});r.readAsDataURL(file)}
 const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
