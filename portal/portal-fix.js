@@ -73,6 +73,8 @@
     var _r=window.render;
     if(typeof _r==='function'&&!_r._polish){window.render=function(){var x=_r.apply(this,arguments);try{patch();}catch(e){}return x;};window.render._polish=1;}
     document.addEventListener('scroll',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('tw')){try{fades();}catch(err){}}},true);
+    if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){try{fitTables();fades();}catch(e){}});}
+    window.addEventListener('load',function(){setTimeout(function(){try{fitTables();fades();}catch(e){}},250);});
     var _rt=null;
     window.addEventListener('resize',function(){clearTimeout(_rt);_rt=setTimeout(function(){try{fitTables();fades();}catch(e){}},150);});
     if(changed){DB.save();}
