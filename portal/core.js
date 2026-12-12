@@ -28,6 +28,7 @@ const genCode=k=>{S.seq=S.seq||{a:1001,s:100001,app:1001};return {a:'EG-A-',s:'E
 S.users.filter(u=>u.role==='agent'&&u.status==='approved'&&!u.code).forEach(u=>u.code=genCode('a'));S.students.filter(s=>!s.code).forEach(s=>s.code=genCode('s'));S.apps.filter(a=>!a.code).forEach(a=>a.code=genCode('app'));S.contracts.forEach(c=>{if(c.status==='approved')c.status='issued';c.log=c.log||[{t:c.from||now(),act:'created',by:'Edugate'}]});DB.save();
 let ui=JSON.parse(localStorage.getItem('edugate_ui')||'{"lang":"ar","dark":false}');
 if(I18N_LANGS.indexOf(ui.lang)<0)ui.lang='ar';
+{const _ql=new URLSearchParams(location.search).get('lang');if(_ql&&I18N_LANGS.indexOf(_ql)>=0&&_ql!==ui.lang){ui.lang=_ql;try{localStorage.setItem('edugate_ui',JSON.stringify(ui))}catch(e){}}}
 const saveUi=()=>localStorage.setItem('edugate_ui',JSON.stringify(ui));
 const NATS=NATS6;
 const natName=n=>(NATS[n]&&NATS[n][ui.lang])||n;
