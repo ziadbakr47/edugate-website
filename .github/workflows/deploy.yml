@@ -49,4 +49,4 @@ jobs:
         run: |
           set -euo pipefail
           npm install -g surge --no-fund --no-audit >/dev/null
-          surge --project _site --domain edugate-preview-a4118116.surge.sh
+          surge --project _site --domain edugate-preview-c4d8e2.surge.sh
