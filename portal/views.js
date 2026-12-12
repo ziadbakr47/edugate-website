@@ -18,6 +18,26 @@ function render(){sweepRem();document.documentElement.lang=ui.lang;document.docu
 function gsearch(){const q=window._gs.toLowerCase();const out=[];mine(S.students).filter(s=>s.name.toLowerCase().includes(q)||(s.passport||'').toLowerCase().includes(q)||(s.code||'').toLowerCase().includes(q)).slice(0,4).forEach(s=>out.push(`<a data-go="student/${s.id}">${ico('students')} ${esc(s.name)} ${esc(s.code||'')}</a>`));mine(S.apps).filter(a=>(a.code||'').toLowerCase().includes(q)).slice(0,3).forEach(a=>out.push(`<a data-go="app/${a.id}">${esc(a.code||('#'+a.id))} · ${esc(stu(a.student).name)}</a>`));(isAdmin()?S.users.filter(u=>u.role==='agent'):[]).filter(u=>u.name.toLowerCase().includes(q)||(u.code||'').toLowerCase().includes(q)).slice(0,3).forEach(u=>out.push(`<a data-go="subagents">${esc(u.name)} ${esc(u.code||'')}</a>`));S.unis.filter(u=>u.name.toLowerCase().includes(q)).slice(0,3).forEach(u=>out.push(`<a data-go="uni/${u.id}">${ico('unis')} ${esc(u.name)}</a>`));S.progs.filter(p=>(p.name+uniName(p.uni)).toLowerCase().includes(q)).slice(0,3).forEach(p=>out.push(`<a data-go="prog/${p.id}">${ico('progs')} ${esc(p.name)} · ${esc(uniName(p.uni))}</a>`));return out.join('')||`<span class="gsn">${t('noData')}</span>`}
 function head(title,sub,actions){return `<div class="top"><div><h2>${title}</h2>${sub?`<p>${sub}</p>`:''}</div><div class="acts">${actions||''}</div></div>`}
 function back(p){return `<a class="backl" data-go="${p}">${ico('back')} ${pageTitle(p)}</a>`}
+function fixHtml(h){
+ const VOID={br:1,img:1,hr:1,input:1,meta:1,link:1,source:1,wbr:1};
+ const re=/<\/?([a-zA-Z][a-zA-Z0-9]*)[^>]*>/g;
+ let m,st=[],out="",last=0;
+ while((m=re.exec(h))){
+  const tag=m[1].toLowerCase(), cl=m[0][1]==="/";
+  out+=h.slice(last,m.index); last=m.index+m[0].length;
+  if(VOID[tag]){out+=m[0];continue;}
+  if(!cl){st.push(tag);out+=m[0];}
+  else{
+   const k=st.lastIndexOf(tag);
+   if(k===-1) continue;
+   while(st.length-1>k){out+="</"+st.pop()+">";}
+   st.pop(); out+=m[0];
+  }
+ }
+ out+=h.slice(last);
+ while(st.length) out+="</"+st.pop()+">";
+ return out;
+}
 function contractDoc(c,ag){
  const code=ag.code||'EG-A—';const end=c.to||(c.from?String(+String(c.from).slice(0,4)+1)+String(c.from).slice(4):'—');
  const blank='<span class="blank">________________</span>';
@@ -28,7 +48,7 @@ function contractDoc(c,ag){
  const n=SRC.length;
  const rtl=!!(typeof I18N_RTL!=="undefined"&&I18N_RTL[ui.lang]);
  const note=(typeof I18N!=="undefined"&&I18N.ctrRefNote&&(I18N.ctrRefNote[ui.lang]||I18N.ctrRefNote.ar))||"";
- return `<div class="ctdoc" dir="${rtl?'rtl':'ltr'}" lang="${ui.lang}">${SRC.map((p,i)=>`<section class="ctpage"><div class="cthd"><span class="ctl">${logo}<b>EDUGATE — ${t('ctrDocTitle')}</b></span><span class="ctfn">${t('fileNo')}: <b>${esc(code)}</b> · ${t('version')} ${esc(c.v)}</span></div>${i===0&&note?`<div class="ctnote">${esc(note)}</div>`:''}<div class="ctbody" dir="${(SRC===CTR_PAGES||ui.lang==='fa')?'rtl':'ltr'}" lang="${SRC===CTR_PAGES?'ar':ui.lang}">${rep(p)}</div><div class="ctft"><span>EDUGATE</span><span>${t('pageOf')} ${i+1} / ${n}</span><span>www.edugatestudy.com</span></div></section>`).join('')}</div>`
+ return `<div class="ctdoc" dir="${rtl?'rtl':'ltr'}" lang="${ui.lang}">${SRC.map((p,i)=>`<section class="ctpage"><div class="cthd"><span class="ctl">${logo}<b>EDUGATE — ${t('ctrDocTitle')}</b></span><span class="ctfn">${t('fileNo')}: <b>${esc(code)}</b> · ${t('version')} ${esc(c.v)}</span></div>${i===0&&note?`<div class="ctnote">${esc(note)}</div>`:''}<div class="ctbody" dir="${(SRC===CTR_PAGES||ui.lang==='fa')?'rtl':'ltr'}" lang="${SRC===CTR_PAGES?'ar':ui.lang}">${fixHtml(rep(p))}</div><div class="ctft"><span>EDUGATE</span><span>${t('pageOf')} ${i+1} / ${n}</span><span>www.edugatestudy.com</span></div></section>`).join('')}</div>`
 }
 function sel(id,k,label,opts,all=true){return `<div><label>${label}</label><select data-f="${id}.${k}">${all?`<option value="">${t('all')}</option>`:''}${opts.map(o=>{const v=Array.isArray(o)?o[0]:o,l=Array.isArray(o)?o[1]:o;return `<option value="${esc(v)}" ${F(id,k)==String(v)?'selected':''}>${esc(l)}</option>`}).join('')}</select></div>`}
 function inp(id,k,label,type='text'){if(type==='date')return `<div><label>${label}</label><input type="text" dir="ltr" placeholder="YYYY-MM-DD" data-f="${id}.${k}" value="${esc(F(id,k))}"></div>`;return `<div><label>${label}</label><input type="${type}" data-f="${id}.${k}" value="${esc(F(id,k))}"></div>`}
