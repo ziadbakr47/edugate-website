@@ -47,3 +47,18 @@ body.dk .lbl-logo{color:#fff}
   .tw table th,.tw table td{padding-left:10px;padding-right:10px;font-size:12.5px}
   .tw table th{letter-spacing:0}
 }
+
+/* --- phone header: title and actions on one line, calm button --- */
+@media(max-width:640px){
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;margin-bottom:12px}
+  .top>div:first-child{min-width:0}
+  .top h2{font-size:19px;line-height:1.25;margin:0}
+  .top p{margin:2px 0 0;font-size:12px}
+  .top .acts{display:flex;gap:8px;flex:0 0 auto}
+  .top .acts .btn{padding:9px 14px;font-size:13px;box-shadow:none}
+}
+/* --- tables scroll inside their card; first column stays visible --- */
+.tw{overflow-x:auto;max-width:100%}
+.tw table{border-collapse:separate;border-spacing:0}
+.tw th:first-child,.tw td:first-child{position:sticky;inset-inline-start:0;background:#fff;z-index:2;border-inline-end:1px solid var(--line)}
+body.dk .tw th:first-child,body.dk .tw td:first-child{background:#16233a}
