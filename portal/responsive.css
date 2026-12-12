@@ -80,3 +80,8 @@ body.dk .tw th:first-child,body.dk .tw td:first-child{background:#16233a}
   .ctdoc .ctpage:last-child{break-after:auto;page-break-after:auto}
   .ctnote{background:#fff;border:1px solid #ccc}
 }
+/* agency logo in the sidebar and share card, and the profile preview */
+#sb .logo img,.logo img{width:34px;height:34px;object-fit:contain;border-radius:8px;background:#fff;padding:2px}
+.shlogo img{width:44px;height:44px}
+.lprev{margin-top:8px;display:flex;align-items:center;gap:10px}
+.lprev img{width:72px;height:72px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px}
