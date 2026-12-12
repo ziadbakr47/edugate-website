@@ -1,20 +1,30 @@
-/* Responsive containment fixes: pages must never overflow the viewport.
-   Loaded after portal.css. Added 2026-12-12. */
+/* Responsive containment + mobile polish. Loaded after portal.css. 2026-12-12 */
 .shell{grid-template-columns:262px minmax(0,1fr)}
 main,.wrap{min-width:0}
 .filters>div{flex:1 1 150px;min-width:150px}
 .filters .fr{display:flex;align-items:center;flex:1 1 100%;flex-wrap:wrap;gap:6px}
 .dthead{min-width:0}
 .dtwrap{min-width:0;max-width:100%}
-.tw{overflow:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.tw{overflow:auto;max-width:100%;-webkit-overflow-scrolling:touch;
+    background-image:linear-gradient(to right,#112d4b00,#112d4b1f);background-repeat:no-repeat;background-position:right top;background-size:30px 100%}
+body.dk .tw{background-image:linear-gradient(to right,#ffffff00,#ffffff1f)}
 @media(max-width:900px){
   .shell{grid-template-columns:minmax(0,1fr)}
   .sbox{min-width:0;flex:1 1 100%}
   .sbox input{width:100%}
   .dthead>.sel{flex:0 0 auto}
+  table:has(td:last-child .btn) th:last-child,
+  table:has(td:last-child .btn) td:last-child{position:sticky;inset-inline-end:0;background:var(--card);box-shadow:-10px 0 12px -10px #112d4b33}
+  table:has(td:last-child .btn) th:last-child{background:#f7f8fa}
+  body.dk table:has(td:last-child .btn) th:last-child{background:#1a2c42}
+  .chatwrap:has(.cmain>.empty) .cmain{display:none}
+  .chatwrap:has(.cmain>h3) .clist{max-height:210px;overflow:auto;min-height:0}
 }
 @media(max-width:640px){
   table{min-width:560px}
-  .filters>div{flex:1 1 100%;min-width:0}
+  .filters>div{flex:1 1 calc(50% - 7px);min-width:calc(50% - 7px)}
+  .filters .fr{flex:1 1 100%;min-width:100%}
   .dthead .btn{flex:1 1 auto}
+  table:has(td:last-child .btn) td:last-child .btn{padding:7px 10px;font-size:13px}
 }
+
