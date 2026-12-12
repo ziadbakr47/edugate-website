@@ -43,9 +43,10 @@ body.dk .lbl-logo{color:#fff}
 
 /* --- LTR and long-language fit: hide low-value columns on tablets, tighten wide tables --- */
 @media(max-width:1024px){ .hm{display:none} }
-@media(min-width:1025px) and (max-width:1440px){
-  .tw table th,.tw table td{padding-left:10px;padding-right:10px;font-size:12.5px}
-  .tw table th{letter-spacing:0}
+@media(min-width:1025px) and (max-width:1600px){
+  .tw table th,.tw table td{padding-left:7px;padding-right:7px;font-size:12px}
+  .tw table th{letter-spacing:0;font-size:11px}
+  .tw td .av{width:26px;height:26px}
 }
 
 /* --- phone header: title and actions on one line, calm button --- */
@@ -70,8 +71,3 @@ body.dk .tw th:first-child,body.dk .tw td:first-child{background:#16233a}
 .tw.fade-l{box-shadow:inset 26px 0 18px -18px rgba(17,45,75,.55),var(--sh)}
 .tw.fade-r{box-shadow:inset -26px 0 18px -18px rgba(17,45,75,.55),var(--sh)}
 .tw.fade-l.fade-r{box-shadow:inset 26px 0 18px -18px rgba(17,45,75,.55),inset -26px 0 18px -18px rgba(17,45,75,.55),var(--sh)}
-/* agency logo preview + brand image */
-.logo img{width:34px;height:34px;object-fit:contain;border-radius:8px;background:#fff;padding:2px}
-.shlogo img{width:44px;height:44px}
-.lprev{margin-top:8px;display:flex;align-items:center;gap:10px;min-height:0}
-.lprev img{width:72px;height:72px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px}
