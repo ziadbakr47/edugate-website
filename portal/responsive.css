@@ -28,3 +28,15 @@ body.dk .tw{background-image:linear-gradient(to right,#ffffff00,#ffffff1f)}
   table:has(td:last-child .btn) td:last-child .btn{padding:7px 10px;font-size:13px}
 }
 
+.lbl-logo{display:block;font-weight:700;font-size:13px;margin-bottom:6px;color:#112D4B}
+body.dk .lbl-logo{color:#fff}
+@media(max-width:640px){
+  .hm{display:none}
+  .tabs{flex-wrap:wrap;overflow:visible}
+}
+@media(max-width:640px){
+  .ctpage{padding:18px 14px 26px}
+  .ctpage table,.tbl{min-width:0}
+  .ctpage td,.ctpage th,.tbl td,.tbl th{white-space:normal;word-break:break-word}
+  .ctpage table.parties td:first-child{width:40%}
+}
