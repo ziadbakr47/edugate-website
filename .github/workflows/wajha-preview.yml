@@ -39,6 +39,7 @@ jobs:
           python3 .github/wajha/rebrand.py
           printf '\n' >> _wajha/assets/style.css
           cat .github/wajha/extra.css >> _wajha/assets/style.css
+          python3 .github/wajha/portal_fix.py
 
       - name: Publish to Surge
         env:
@@ -56,6 +57,7 @@ jobs:
           test -d _wajha_live
           printf '\n' >> _wajha_live/assets/style.css
           cat .github/wajha/extra.css >> _wajha_live/assets/style.css
+          python3 .github/wajha/portal_fix.py
 
       - name: Publish to wajhagroup.com
         env:
