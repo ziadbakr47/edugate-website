@@ -1,0 +1,12 @@
+/* WAJHA layout overrides v2 */
+.vchip.c2{top:-34px}
+@media (min-width:761px){
+.wa-float{inset-inline-start:auto;inset-inline-end:18px;bottom:18px;padding:13px;border-radius:999px}
+.wa-float span{display:none}
+.wa-float svg{width:24px;height:24px}
+}
+@media (max-width:760px){
+.vchip.c2{top:-34px;inset-inline-end:0}
+.wa-float{padding:9px;bottom:10px;inset-inline-start:8px;box-shadow:0 8px 20px -6px rgba(37,211,102,.55)}
+.wa-float svg{width:22px;height:22px}
+}
