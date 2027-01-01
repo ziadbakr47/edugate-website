@@ -12,6 +12,9 @@ FILES = (
 )
 
 SUBS = (
+    # the login wordmark is built in JS as Edu<b>gate</b>
+    ('<span>Edu<b>gate</b></span>', '<span>WAJHA GROUP</span>'),
+    ('"<i>E</i>"', '"<i>W</i>"'),
     ('@demo.edugate', '@demo.wajha'),
     ('www.edugatestudy.com', 'www.wajhagroup.com'),
     ('edugatestudy.com', 'wajhagroup.com'),
