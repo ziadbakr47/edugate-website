@@ -52,6 +52,21 @@ jobs:
           set -euo pipefail
           python3 .github/wajha/site_fixes.py _wajha https://wajha-preview.surge.sh
 
+      - name: Surge certificate diagnostics for wajhagroup.com
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        run: |
+          set -uo pipefail
+          npm install -g surge --no-fund --no-audit >/dev/null
+          {
+            echo "== date =="; date -u
+            echo; echo "== status =="; surge wajhagroup.com status 2>&1 || true
+            echo; echo "== certs =="; surge wajhagroup.com debug certs 2>&1 || true
+            echo; echo "== encrypt =="; surge wajhagroup.com debug encrypt 2>&1 || true
+            echo; echo "== audit =="; surge wajhagroup.com debug audit 2>&1 || true
+            echo; echo "== status again =="; surge wajhagroup.com status 2>&1 || true
+          } > _wajha/surge-diag.txt
+
       - name: Publish to the preview
         env:
           SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
