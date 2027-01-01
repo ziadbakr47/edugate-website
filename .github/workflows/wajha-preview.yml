@@ -1,7 +1,8 @@
 name: Deploy WAJHA GROUP preview
 
 # Builds the WAJHA GROUP copy of this site from the same sources and publishes it
-# to its own Surge preview. The Edugate preview (deploy.yml) is untouched.
+# to its own Surge preview, plus an indexable live copy on wajhagroup.com.
+# The Edugate preview (deploy.yml) is untouched.
 
 on:
   workflow_dispatch:
@@ -34,7 +35,10 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --quiet --disable-pip-version-check pillow
+          sed -i "s|^OUT = '_wajha'|OUT = os.environ.get('WAJHA_OUT', '_wajha')|" .github/wajha/rebrand.py
           python3 .github/wajha/rebrand.py
+          printf '\n' >> _wajha/assets/style.css
+          cat .github/wajha/extra.css >> _wajha/assets/style.css
 
       - name: Publish to Surge
         env:
@@ -47,7 +51,11 @@ jobs:
       - name: Build the live copy (indexable, canonical on wajhagroup.com)
         run: |
           set -euo pipefail
+          mv _wajha /tmp/_wajha_preview
           WAJHA_LIVE=1 WAJHA_OUT=_wajha_live python3 .github/wajha/rebrand.py
+          test -d _wajha_live
+          printf '\n' >> _wajha_live/assets/style.css
+          cat .github/wajha/extra.css >> _wajha_live/assets/style.css
 
       - name: Publish to wajhagroup.com
         env:
