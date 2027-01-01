@@ -56,6 +56,53 @@ def transform(txt, lang):
     return txt
 
 
+
+FONTS_CSS_URL = ('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@700;800'
+                 '&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Carlito:wght@400;700'
+                 '&family=Noto+Sans:wght@400;600&display=swap')
+KEEP_SUBSETS = ('arabic', 'latin', 'latin-ext', 'cyrillic', 'cyrillic-ext')
+
+
+def run_fonts():
+    import urllib.request
+    ua = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36'}
+    css = urllib.request.urlopen(urllib.request.Request(FONTS_CSS_URL, headers=ua), timeout=60).read().decode()
+    # split into "/* subset */ @font-face{...}" chunks
+    chunks = re.split(r'/\*\s*([a-z\-0-9]+)\s*\*/', css)
+    keep = []
+    i = 1
+    while i + 1 < len(chunks):
+        subset, block = chunks[i], chunks[i + 1]
+        if subset in KEEP_SUBSETS:
+            keep.append((subset, block.strip()))
+        i += 2
+    A = os.path.join(OUT, 'assets')
+    F = os.path.join(A, 'fonts')
+    os.makedirs(F, exist_ok=True)
+    out = []
+    seen = {}
+    for subset, block in keep:
+        def repl(m):
+            u = m.group(1)
+            if u not in seen:
+                name = 'wajha-' + u.rsplit('/', 1)[-1].split('?')[0]
+                data = urllib.request.urlopen(urllib.request.Request(u, headers=ua), timeout=60).read()
+                open(os.path.join(F, name), 'wb').write(data)
+                seen[u] = name
+            return 'url(fonts/%s) format(\'woff2\')' % seen[u]
+        block = re.sub(r'url\((https://[^)]+?\.woff2)\) format\(\'woff2\'\)', repl, block)
+        out.append('/* %s */\n%s' % (subset, block))
+    open(os.path.join(A, 'fonts.css'), 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+    # swap the families in the stylesheet
+    p = os.path.join(A, 'style.css')
+    css2 = open(p, encoding='utf-8').read()
+    css2 = css2.replace("'Cairo','IBM Plex Sans Arabic',sans-serif", "'Carlito','Noto Kufi Arabic',sans-serif")
+    css2 = css2.replace("'IBM Plex Sans Arabic',system-ui,sans-serif", "'Carlito','Noto Sans Arabic',system-ui,sans-serif")
+    css2 = css2.replace("'IBM Plex Sans Arabic'", "'Noto Sans Arabic'").replace("'Cairo'", "'Noto Kufi Arabic'")
+    open(p, 'w', encoding='utf-8').write(css2)
+    print('fonts written:', len(seen), 'files')
+
+
 def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
@@ -95,6 +142,7 @@ def main():
     og.paste(lock, ((1200 - lock.size[0]) // 2, (630 - lock.size[1]) // 2), lock)
     og.save(f'{A}/og.jpg', quality=90, optimize=True)
     print('assets written')
+    run_fonts()
 
 
 main()
