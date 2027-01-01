@@ -35,7 +35,7 @@ def transform(txt, lang):
     txt = re.sub(r'<span class="bt">\s*<b><i>Edu</i>gate</b><small>[^<]*</small>\s*</span>', '', txt)
     txt = txt.replace('<b><i>Edu</i>gate</b>', '<b>%s</b>' % (BRAND_AR if lang == 'ar' else BRAND_LAT))
     for t in OLD_TAGS:
-        txt = txt.replace('<small>%s</small>' % t, '<small>%s</small>' % TAG[lang])
+        txt = txt.replace(t, TAG[lang])
     brand = BRAND_AR if lang == 'ar' else BRAND_LAT
     txt = re.sub(r'Edu\s?gate', brand, txt)
     txt = txt.replace('EDUGATE', BRAND_LAT)
