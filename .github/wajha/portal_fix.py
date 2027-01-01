@@ -27,13 +27,14 @@ LOGO_OLD = (
     "(lg?'<img src=\"'+lg+'\" alt=\"\">':\"<i>W</i>\")",
     "(lg?'<img src=\"'+lg+'\" alt=\"\">':\"<i>E</i>\")",
 )
-LOGO_NEW = "'<img src=\"/assets/mark-cream.png\" alt=\"WAJHA GROUP\" class=\"lgm\">'"
+LOGO_NEW = "'<img src=\"/assets/logo-rev.png\" alt=\"WAJHA GROUP\" class=\"lgm\">'"
 
 CSS_EXTRA = """
 /* WAJHA portal overrides */
-.logo span{white-space:nowrap}
-.logo .lgm{height:34px;width:auto;display:block}
-@media (max-width:760px){.logo .lgm{height:28px}.logo span{font-size:15px}}
+.logo{background:none!important;gap:0}
+.logo .lgm{width:260px;max-width:100%;height:auto;display:block;background:none!important;border-radius:0!important;box-shadow:none!important}
+aside .logo .lgm{width:150px}
+@media (max-width:760px){.logo .lgm{width:200px}aside .logo .lgm{width:130px}}
 """
 
 for out in ('_wajha', '_wajha_live'):
@@ -59,6 +60,7 @@ for out in ('_wajha', '_wajha_live'):
             s = s.replace(a, b)
         for _lo in LOGO_OLD:
             s = s.replace(_lo, LOGO_NEW)
+        s = s.replace(LOGO_NEW + "+'<span>WAJHA GROUP</span></div>'", LOGO_NEW + "+'</div>'")
         if s != o:
             open(p, 'w', encoding='utf-8').write(s)
             print('portal fixed:', rel)
