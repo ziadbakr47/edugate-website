@@ -43,3 +43,15 @@ jobs:
           set -euo pipefail
           npm install -g surge --no-fund --no-audit >/dev/null
           surge --project _wajha --domain wajha-preview.surge.sh
+
+      - name: Build the live copy (indexable, canonical on wajhagroup.com)
+        run: |
+          set -euo pipefail
+          WAJHA_LIVE=1 WAJHA_OUT=_wajha_live python3 .github/wajha/rebrand.py
+
+      - name: Publish to wajhagroup.com
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        run: |
+          set -euo pipefail
+          surge --project _wajha_live --domain wajhagroup.com
