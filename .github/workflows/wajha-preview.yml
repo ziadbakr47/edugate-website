@@ -1,0 +1,41 @@
+name: Deploy WAJHA GROUP preview
+
+# Builds the WAJHA GROUP copy of this site from the same sources and publishes it
+# to its own Surge preview. The Edugate preview (deploy.yml) is untouched.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-wajha
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the pushed commit
+        run: |
+          set -euo pipefail
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${GITHUB_REF_NAME}" || git fetch -q --depth 1 origin main
+          git checkout -q FETCH_HEAD
+
+      - name: Build the WAJHA GROUP copy
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet --disable-pip-version-check pillow
+          python3 .github/wajha/rebrand.py
+
+      - name: Publish to Surge
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        run: |
+          set -euo pipefail
+          npm install -g surge --no-fund --no-audit >/dev/null
+          surge --project _wajha --domain wajha-preview.surge.sh
