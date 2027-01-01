@@ -29,61 +29,61 @@ SLUGS = ['ielts', 'toefl', 'sat', 'act', 'gre', 'gmat', 'pte', 'tus', 'uds', 'yo
 
 COPY = {
     'ar': dict(
-        title='الاختبارات — قيد الإعداد | وجهة جروب',
+        title='الاختبارات | وجهة جروب',
         crumb='الاختبارات',
-        h1='الاختبارات — قيد الإعداد',
-        lead='نجهّز دليلًا مفصّلًا لاختبارات القبول العالمية: آي إل تي إس، توفل، سات، أكت، جي آر إي، جي مات، بي تي إي، والاختبارات التركية. لم يُنشر بعد.',
-        note='لو محتاج معلومة عن اختبار معيّن أو موعد قريب أو درجة مطلوبة لجامعة، كلّمنا على واتساب ونساعدك مباشرة.',
+        h1='الاختبارات',
+        lead='صفحة الاختبارات مش منشورة على الموقع دلوقتي. مش بنحط محتوى ناقص، ولما يكون عندنا محتوى جاهز هننشره هنا.',
+        note='في الوقت الحالي، لو محتاج معلومة عن اختبار معيّن أو الدرجة المطلوبة في جامعة، كلّمنا على واتساب ونساعدك.',
         cta='تواصل عبر واتساب',
         back='نموذج التقديم',
         home='الرئيسية',
     ),
     'en': dict(
-        title='Tests — in preparation | WAJHA GROUP',
+        title='Tests | WAJHA GROUP',
         crumb='Tests',
-        h1='Tests — in preparation',
-        lead='We are preparing a detailed guide to the admission tests: IELTS, TOEFL, SAT, ACT, GRE, GMAT, PTE and the Turkish exams. It is not published yet.',
-        note='If you need a specific test, a nearby date or the score a university asks for, message us on WhatsApp and we will help directly.',
+        h1='Tests',
+        lead='The tests section is not published yet. We do not put incomplete content on the site; when we have it ready it will appear here.',
+        note='For now, if you need a specific test or the score a university asks for, message us on WhatsApp and we will help.',
         cta='Message us on WhatsApp',
         back='Application form',
         home='Home',
     ),
     'fa': dict(
-        title='آزمون‌ها — در حال آماده‌سازی | وجهة جروب',
+        title='آزمون‌ها | وجهة جروب',
         crumb='آزمون‌ها',
-        h1='آزمون‌ها — در حال آماده‌سازی',
-        lead='راهنمای کامل آزمون‌های پذیرش را آماده می‌کنیم: آیلتس، تافل، SAT، ACT، GRE، GMAT، PTE و آزمون‌های ترکی. هنوز منتشر نشده است.',
-        note='اگر به اطلاعات یک آزمون، تاریخ نزدیک یا نمره‌ای که دانشگاه می‌خواهد نیاز دارید، در واتساپ پیام بدهید تا مستقیم کمک کنیم.',
+        h1='آزمون‌ها',
+        lead='بخش آزمون‌ها هنوز در سایت منتشر نشده است. محتوای ناقص نمی‌گذاریم؛ هر وقت آماده شد همین‌جا منتشر می‌شود.',
+        note='در این فاصله، اگر به اطلاعات یک آزمون یا نمره‌ای که دانشگاه می‌خواهد نیاز دارید، در واتساپ پیام بدهید تا کمک کنیم.',
         cta='پیام در واتساپ',
         back='فرم درخواست',
         home='خانه',
     ),
     'ru': dict(
-        title='Тесты — в подготовке | WAJHA GROUP',
+        title='Тесты | WAJHA GROUP',
         crumb='Тесты',
-        h1='Тесты — в подготовке',
-        lead='Мы готовим подробный гид по вступительным тестам: IELTS, TOEFL, SAT, ACT, GRE, GMAT, PTE и турецкие экзамены. Он ещё не опубликован.',
-        note='Если нужен конкретный тест, ближайшая дата или балл, который требует университет, напишите нам в WhatsApp — поможем сразу.',
+        h1='Тесты',
+        lead='Раздел тестов пока не опубликован. Мы не выкладываем неполный материал; когда он будет готов, он появится здесь.',
+        note='Пока что, если нужен конкретный тест или балл, который требует университет, напишите нам в WhatsApp — поможем.',
         cta='Написать в WhatsApp',
         back='Форма заявки',
         home='Главная',
     ),
     'tk': dict(
-        title='Synaglar — taýýarlanýar | WAJHA GROUP',
+        title='Synaglar | WAJHA GROUP',
         crumb='Synaglar',
-        h1='Synaglar — taýýarlanýar',
-        lead='Kabul synaglary boýunça jikme-jik gollanma taýýarlaýarys: IELTS, TOEFL, SAT, ACT, GRE, GMAT, PTE we türk synaglary. Ol entek çap edilmedi.',
-        note='Belli bir synag, ýakyn sene ýa-da uniwersitetiň talap edýän bahasy barada maglumat gerek bolsa, WhatsApp arkaly ýazyň — göni kömek ederis.',
+        h1='Synaglar',
+        lead='Synaglar bölümi saýtda entek çap edilmedi. Doly däl material goýmaýarys; taýýar bolanda şu ýerde peýda bolar.',
+        note='Häzirlikçe, belli bir synag ýa-da uniwersitetiň talap edýän bahasy gerek bolsa, WhatsApp arkaly ýazyň — kömek ederis.',
         cta='WhatsApp arkaly ýaz',
         back='Arza formasy',
         home='Baş sahypa',
     ),
     'uz': dict(
-        title='Testlar — tayyorlanmoqda | WAJHA GROUP',
+        title='Testlar | WAJHA GROUP',
         crumb='Testlar',
-        h1='Testlar — tayyorlanmoqda',
-        lead='Qabul testlari boʻyicha batafsil qoʻllanma tayyorlayapmiz: IELTS, TOEFL, SAT, ACT, GRE, GMAT, PTE va turk imtihonlari. U hali chop etilmagan.',
-        note='Muayyan test, yaqin sana yoki universitet talab qiladigan ball kerak boʻlsa, WhatsApp orqali yozing — toʻgʻridan-toʻgʻri yordam beramiz.',
+        h1='Testlar',
+        lead='Testlar boʻlimi hozircha saytda chop etilmagan. Toʻliq boʻlmagan material qoʻymaymiz; tayyor boʻlganda shu yerda chiqadi.',
+        note='Hozircha muayyan test yoki universitet talab qiladigan ball kerak boʻlsa, WhatsApp orqali yozing — yordam beramiz.',
         cta='WhatsApp orqali yozish',
         back='Ariza shakli',
         home='Bosh sahifa',
@@ -93,7 +93,7 @@ COPY = {
 
 def notice_main(lang, slug):
     c = COPY[lang]
-    sub = f'<p style="margin:0 0 6px;color:#6d7a8a;font-size:14px">/{slug}/</p>' if slug else ''
+    sub = ''
     return (
         '<main><section class="phead ph-faq"><div class="wrap">'
         f'<nav class="crumbs" aria-label="breadcrumb"><a href="/{"" if lang == "ar" else lang + "/"}">{c["home"]}</a>'
@@ -102,8 +102,8 @@ def notice_main(lang, slug):
         '<section class="sec"><div class="wrap" style="max-width:760px">'
         f'{sub}<p style="font-size:17px;line-height:1.8;margin:0 0 22px">{c["note"]}</p>'
         '<div class="row" style="display:flex;gap:12px;flex-wrap:wrap">'
-        f'<a class="btn btn-lg" href="{WHATSAPP}?text={c["crumb"]}">{c["cta"]}</a>'
-        f'<a class="btn btn-ghost btn-lg" href="/{"" if lang == "ar" else lang + "/"}contact/">{c["back"]}</a>'
+        f'<a class="btn btn-gold btn-lg" href="{WHATSAPP}?text={c["crumb"]}">{c["cta"]}</a>'
+        f'<a class="btn btn-line btn-lg" href="/{"" if lang == "ar" else lang + "/"}contact/">{c["back"]}</a>'
         '</div></div></section></main>'
     )
 
@@ -168,9 +168,12 @@ def main():
             page = re.sub(r'(<meta name="description" content=")[^"]*(")',
                           r'\g<1>' + c['lead'].replace('"', '&quot;') + r'\g<2>', page, count=1)
             page = re.sub(r'<main>[\s\S]*?</main>', notice_main(lang, slug), page, count=1)
-            # the page sits one or two levels down: make every asset link root-absolute
-            page = re.sub(r'(href|src)="\.\./([^"]*)"', r'\1="/\2"', page)
-            page = re.sub(r'(href|src)="\.\./"', r'\1="/"', page)
+            # the page sits one or two levels down: make every reference root-absolute.
+            # srcset matters: the header logo is a <picture> whose webp source is a
+            # srcset, and a failed <source> shows as a broken image with no fallback.
+            page = re.sub(r'(href|src|srcset|poster)="\.\./([^"]*)"', r'\1="/\2"', page)
+            page = re.sub(r'(href|src|srcset|poster)="\.\./"', r'\1="/"', page)
+            page = re.sub(r'url\(\.\./([^)]*)\)', r'url(/\1)', page)
             page = strip_old_domain(page)
             dest = os.path.join(ROOT, prefix, 'tests', slug, 'index.html')
             os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -178,6 +181,25 @@ def main():
                 fh.write(page)
             made += 1
     print('site_fixes: tests pages written: %d' % made)
+
+    # ---- preloads for fonts that are not in the build (old brand faces) cost a request each
+    dropped = []
+    for path in walk_html():
+        with open(path, encoding='utf-8') as fh:
+            src = fh.read()
+        def _keep(m):
+            href = m.group(0)
+            for ref in re.findall(r'href="([^"]+)"', href):
+                clean = ref.split('?')[0].lstrip('/')
+                if clean.startswith('assets/fonts/') and not os.path.exists(os.path.join(ROOT, clean)):
+                    dropped.append(clean)
+                    return ''
+            return m.group(0)
+        out = re.sub(r'<link[^>]*rel="preload"[^>]*as="font"[^>]*>', _keep, src)
+        if out != src:
+            with open(path, 'w', encoding='utf-8') as fh:
+                fh.write(out)
+    print('site_fixes: dead font preloads removed: %d' % len(dropped))
 
     # ---- nothing may mention the old domain any more
     leftovers = []
