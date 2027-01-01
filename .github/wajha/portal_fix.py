@@ -4,7 +4,7 @@ The site-wide transform in rebrand.py handles the name and palette. The portal
 also carries a few lowercase strings that are shown to people or seeded as demo
 accounts, so they are rewritten here, consistently, in every build directory.
 """
-import os
+import os, re, shutil
 
 FILES = (
     'portal/index.html', 'portal/core.js', 'portal/data.js', 'portal/views.js',
@@ -23,9 +23,32 @@ SUBS = (
     ('EDUGATE', 'WAJHA GROUP'),
 )
 
+LOGO_OLD = (
+    "(lg?'<img src=\"'+lg+'\" alt=\"\">':\"<i>W</i>\")",
+    "(lg?'<img src=\"'+lg+'\" alt=\"\">':\"<i>E</i>\")",
+)
+LOGO_NEW = "'<img src=\"/assets/mark-cream.png\" alt=\"WAJHA GROUP\" class=\"lgm\">'"
+
+CSS_EXTRA = """
+/* WAJHA portal overrides */
+.logo span{white-space:nowrap}
+.logo .lgm{height:34px;width:auto;display:block}
+@media (max-width:760px){.logo .lgm{height:28px}.logo span{font-size:15px}}
+"""
+
 for out in ('_wajha', '_wajha_live'):
     if not os.path.isdir(out):
         continue
+    for asset in ('mark-cream.png', 'logo-rev.png'):
+        src = os.path.join('.github', 'wajha', asset)
+        dst = os.path.join(out, 'assets', asset)
+        if os.path.exists(src) and os.path.isdir(os.path.dirname(dst)):
+            shutil.copyfile(src, dst)
+    cssp = os.path.join(out, 'portal', 'portal.css')
+    if os.path.exists(cssp):
+        c = open(cssp, encoding='utf-8').read()
+        if 'WAJHA portal overrides' not in c:
+            open(cssp, 'a', encoding='utf-8').write('\n' + CSS_EXTRA + '\n')
     for rel in FILES:
         p = os.path.join(out, rel)
         if not os.path.exists(p):
@@ -34,6 +57,8 @@ for out in ('_wajha', '_wajha_live'):
         o = s
         for a, b in SUBS:
             s = s.replace(a, b)
+        for _lo in LOGO_OLD:
+            s = s.replace(_lo, LOGO_NEW)
         if s != o:
             open(p, 'w', encoding='utf-8').write(s)
             print('portal fixed:', rel)
