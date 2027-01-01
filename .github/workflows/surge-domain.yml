@@ -6,15 +6,14 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Surge domain list and add
+      - name: Surge domain status and encrypt
         env:
           SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
         run: |
           set -x
           npm install -g surge --no-fund --no-audit >/dev/null
-          surge whoami || true
-          surge domain list || true
-          surge domain add wajhagroup.com || true
-          surge domain list || true
-          surge domain add www.wajhagroup.com || true
-          surge domain list || true
+          surge wajhagroup.com status || true
+          surge wajhagroup.com debug certs || true
+          surge wajhagroup.com debug encrypt || true
+          surge wajhagroup.com status || true
+          surge wajhagroup.com config --force https || true
