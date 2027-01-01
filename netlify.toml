@@ -1,0 +1,25 @@
+# Builds the WAJHA GROUP copy of this site and publishes it on Netlify.
+# The build is the same one the Surge preview uses: rebrand.py turns the Edugate
+# source into the WAJHA site, extra.css adds the last styling pass, portal_fix.py
+# finishes the portal, site_fixes.py strips the old domain and adds the tests routes.
+#
+# WAJHA_ORIGIN is the origin the share image points at. It stays on the staging
+# host until wajhagroup.com is actually serving this build.
+
+[build]
+  publish = "_wajha"
+  command = "bash .github/wajha/netlify-build.sh"
+
+[build.environment]
+  PYTHON_VERSION = "3.11"
+  WAJHA_ORIGIN = "https://wajha-site.netlify.app"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
