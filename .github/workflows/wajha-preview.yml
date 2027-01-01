@@ -5,6 +5,10 @@ name: Deploy WAJHA GROUP preview
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/wajha/**'
+      - '.github/workflows/wajha-preview.yml'
 
 permissions:
   contents: read
