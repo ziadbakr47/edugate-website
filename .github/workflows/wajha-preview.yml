@@ -1,11 +1,17 @@
 name: Deploy WAJHA GROUP preview
 
 # Builds the WAJHA GROUP copy of this site from the same sources and publishes it
-# to its own Surge preview, plus an indexable live copy on wajhagroup.com.
+# to the Surge preview. The live copy on wajhagroup.com is built and published
+# only on a manual run with `live` ticked, i.e. when the domain is ready.
 # The Edugate preview (deploy.yml) is untouched.
 
 on:
   workflow_dispatch:
+    inputs:
+      live:
+        description: 'Also build and publish the live copy to wajhagroup.com'
+        type: boolean
+        default: false
   push:
     paths:
       - '.github/wajha/**'
@@ -21,7 +27,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Check out the pushed commit
         run: |
@@ -41,7 +47,12 @@ jobs:
           cat .github/wajha/extra.css >> _wajha/assets/style.css
           python3 .github/wajha/portal_fix.py
 
-      - name: Publish to Surge
+      - name: Content fixes (old domain out, tests routes in)
+        run: |
+          set -euo pipefail
+          python3 .github/wajha/site_fixes.py _wajha https://wajha-preview.surge.sh
+
+      - name: Publish to the preview
         env:
           SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
         run: |
@@ -49,7 +60,8 @@ jobs:
           npm install -g surge --no-fund --no-audit >/dev/null
           surge --project _wajha --domain wajha-preview.surge.sh
 
-      - name: Build the live copy (indexable, canonical on wajhagroup.com)
+      - name: Build the live copy (manual run only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.live }}
         run: |
           set -euo pipefail
           mv _wajha /tmp/_wajha_preview
@@ -58,8 +70,10 @@ jobs:
           printf '\n' >> _wajha_live/assets/style.css
           cat .github/wajha/extra.css >> _wajha_live/assets/style.css
           python3 .github/wajha/portal_fix.py
+          python3 .github/wajha/site_fixes.py _wajha_live https://wajhagroup.com
 
-      - name: Publish to wajhagroup.com
+      - name: Publish to wajhagroup.com (manual run only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.live }}
         env:
           SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
         run: |
